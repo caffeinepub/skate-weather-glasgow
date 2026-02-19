@@ -1,0 +1,73 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix weather API integration broken by styling update",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "summary": "Investigate and fix the weather fetching functionality that broke after the graffiti styling update, ensuring the API call to Open-Meteo completes successfully without errors",
+      "acceptanceCriteria": [
+        "Weather check button triggers loading state without errors",
+        "Open-Meteo API call completes successfully and returns weather data",
+        "Weather details and skating recommendation display correctly after fetch",
+        "No error messages appear during or after weather fetch",
+        "Functionality works identically to pre-styling-update behavior"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Review and debug the useWeatherCheck hook implementation to identify why the weather fetch fails after styling updates. Add detailed error logging to capture the exact failure point. Ensure the backend actor call to shouldYouGoSkatingToday() is properly invoked and the response is correctly parsed. Verify the component correctly handles the backend's http-outcalls module responses."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Review the weather check button click handler and state management to ensure proper integration with the useWeatherCheck hook. Verify that the loading, error, and success states are correctly wired and that the refetch mechanism triggers properly. Ensure the conditional rendering logic for SkatingRecommendation and WeatherDetails components works correctly with the hook's return values."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Verify that error handling in useWeatherCheck hook correctly catches and reports API failures without silent failures",
+      "acceptanceCriteria": [
+        "Error states are properly caught and displayed to user",
+        "Console logs reveal specific error details for debugging",
+        "Loading state transitions correctly to error state when API fails"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Enhance error handling in the useWeatherCheck hook to add comprehensive try-catch blocks and console logging that captures the full error object, response details, and any parsing failures. Ensure the React Query error state is properly set when the backend call fails or when response parsing encounters issues. Add logging at each step of the data flow from backend call through WMO code interpretation to final state return."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Verify that error states from useWeatherCheck are properly displayed in the UI with meaningful error messages. Ensure the error message rendering shows the actual error details from the hook to help diagnose the API failure. Confirm that the loading state properly transitions to the error state when fetch fails."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Preserve all graffiti/skatepark aesthetic styling while fixing the weather functionality",
+      "acceptanceCriteria": [
+        "All graffiti-styled buttons, cards, and backgrounds remain unchanged",
+        "Neon color scheme (electric lime, orange, hot pink) preserved",
+        "Skatepark background image continues to display",
+        "No visual regression from current styling"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure all functional changes maintain the existing graffiti-styled className attributes, button styling (graffiti-button), card styling (graffiti-card), and the skatepark background image reference at frontend/public/assets/generated/skatepark-bg.dim_1920x1080.png. Do not modify any Tailwind classes, inline styles, or visual presentation during debugging fixes."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Make only functional/logic fixes without any changes to styling, UI rendering, or visual presentation. Focus exclusively on the data fetching, error handling, and state management logic."
+        }
+      ]
+    }
+  ]
+}

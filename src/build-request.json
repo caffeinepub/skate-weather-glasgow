@@ -1,0 +1,80 @@
+{
+  "kind": "build_request",
+  "title": "Fix weather API integration broken by styling update",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "text": "Investigate and fix the weather fetching functionality that broke after the graffiti styling update, ensuring the API call to Open-Meteo completes successfully without errors",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ],
+        "quotes": [
+          "it's showd loading but then goes to an error message",
+          "it worked before the styling"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Weather check button triggers loading state without errors",
+        "Open-Meteo API call completes successfully and returns weather data",
+        "Weather details and skating recommendation display correctly after fetch",
+        "No error messages appear during or after weather fetch",
+        "Functionality works identically to pre-styling-update behavior"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Verify that error handling in useWeatherCheck hook correctly catches and reports API failures without silent failures",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ],
+        "quotes": [
+          "it's showd loading but then goes to an error message"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Error states are properly caught and displayed to user",
+        "Console logs reveal specific error details for debugging",
+        "Loading state transitions correctly to error state when API fails"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Preserve all graffiti/skatepark aesthetic styling while fixing the weather functionality",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ],
+        "quotes": [
+          "restore the working functionality while keeping your graffiti aesthetic intact"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All graffiti-styled buttons, cards, and backgrounds remain unchanged",
+        "Neon color scheme (electric lime, orange, hot pink) preserved",
+        "Skatepark background image continues to display",
+        "No visual regression from current styling"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify the graffiti/skatepark visual styling or color scheme",
+    "Maintain single-actor backend architecture",
+    "Keep all existing UI components and their styling intact"
+  ],
+  "nonGoals": [
+    "Adding new weather data fields beyond what currently exists",
+    "Changing the visual design or aesthetic",
+    "Adding automatic notifications or scheduled checks",
+    "Implementing additional weather APIs or data sources"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

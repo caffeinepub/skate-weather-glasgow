@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.25rem;
+        /* Dark concrete/asphalt base */
+        --background: 0.25 0.02 260;
+        --foreground: 0.95 0.05 120;
+        /* Concrete card surfaces */
+        --card: 0.30 0.03 260;
+        --card-foreground: 0.95 0.05 120;
+        --popover: 0.28 0.03 260;
+        --popover-foreground: 0.95 0.05 120;
+        /* Neon spray-paint primary (electric lime) */
+        --primary: 0.75 0.25 135;
+        --primary-foreground: 0.15 0.02 260;
+        /* Concrete secondary */
+        --secondary: 0.35 0.04 260;
+        --secondary-foreground: 0.95 0.05 120;
+        /* Muted concrete */
+        --muted: 0.32 0.03 260;
+        --muted-foreground: 0.65 0.04 260;
+        /* Neon orange accent */
+        --accent: 0.70 0.22 45;
+        --accent-foreground: 0.15 0.02 260;
+        /* Hot pink destructive */
+        --destructive: 0.65 0.28 350;
+        --destructive-foreground: 0.98 0.01 120;
+        /* Electric green success */
+        --success: 0.78 0.26 145;
+        --success-foreground: 0.15 0.02 260;
+        /* Graffiti borders */
+        --border: 0.40 0.05 260;
+        --input: 0.35 0.04 260;
+        --ring: 0.75 0.25 135;
+        --chart-1: 0.75 0.25 135;
+        --chart-2: 0.70 0.22 45;
+        --chart-3: 0.65 0.28 350;
+        --chart-4: 0.72 0.24 280;
+        --chart-5: 0.68 0.20 200;
+    }
+
+    .dark {
+        /* Darker concrete/asphalt */
+        --background: 0.18 0.02 260;
+        --foreground: 0.98 0.03 120;
+        /* Dark concrete cards */
+        --card: 0.22 0.03 260;
+        --card-foreground: 0.98 0.03 120;
+        --popover: 0.20 0.03 260;
+        --popover-foreground: 0.98 0.03 120;
+        /* Brighter neon primary */
+        --primary: 0.80 0.28 135;
+        --primary-foreground: 0.12 0.02 260;
+        /* Dark concrete secondary */
+        --secondary: 0.28 0.04 260;
+        --secondary-foreground: 0.98 0.03 120;
+        /* Dark muted */
+        --muted: 0.25 0.03 260;
+        --muted-foreground: 0.60 0.04 260;
+        /* Bright neon orange */
+        --accent: 0.75 0.25 45;
+        --accent-foreground: 0.12 0.02 260;
+        /* Bright hot pink */
+        --destructive: 0.70 0.30 350;
+        --destructive-foreground: 0.98 0.03 120;
+        /* Bright electric green */
+        --success: 0.82 0.28 145;
+        --success-foreground: 0.12 0.02 260;
+        /* Graffiti borders */
+        --border: 0.35 0.05 260;
+        --input: 0.30 0.04 260;
+        --ring: 0.80 0.28 135;
+        --chart-1: 0.80 0.28 135;
+        --chart-2: 0.75 0.25 45;
+        --chart-3: 0.70 0.30 350;
+        --chart-4: 0.75 0.26 280;
+        --chart-5: 0.72 0.22 200;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+@layer components {
+    /* Graffiti-style button */
+    .btn-graffiti {
+        position: relative;
+        overflow: hidden;
+        background: oklch(var(--primary));
+        color: oklch(var(--primary-foreground));
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border: 4px solid oklch(var(--foreground) / 0.2);
+        box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.8);
+        transition: all 150ms;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    }
+    
+    .btn-graffiti:hover:not(:disabled) {
+        box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 0.8);
+        transform: translate(-2px, -2px);
+    }
+    
+    .btn-graffiti:active:not(:disabled) {
+        box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.8);
+        transform: translate(2px, 2px);
+    }
+
+    /* Spray-paint card style */
+    .card-graffiti {
+        border: 4px solid oklch(var(--foreground) / 0.3);
+        box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 0.6);
+        background: oklch(var(--card) / 0.95);
+        backdrop-filter: blur(4px);
+    }
+
+    /* Stencil text effect */
+    .text-stencil {
+        text-shadow: 
+            3px 3px 0px rgba(0, 0, 0, 0.8),
+            -1px -1px 0px rgba(255, 255, 255, 0.1);
+    }
+}

@@ -1,2 +1,3 @@
-# skate-weather-glasgow
-Exported from Caffeine project: Skate Weather Glasgow
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

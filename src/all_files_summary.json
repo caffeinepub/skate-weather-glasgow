@@ -1,0 +1,17 @@
+{
+  "backend/main.mo": "Main Motoko actor that exposes a transform function for HTTP outcalls and a shouldYouGoSkatingToday function that fetches weather data from Open-Meteo API for Glasgow coordinates.",
+  "feature_evidence.json": "Feature evidence report documenting three high-confidence features: fixing weather fetching after graffiti styling update, verifying error handling in useWeatherCheck hook, and preserving graffiti/skatepark aesthetic styling.",
+  "frontend-file-summaries.txt": "JSON-formatted summaries of frontend files describing the graffiti-styled UI components, weather fetching hook with error handling, and custom CSS/Tailwind configuration for skatepark aesthetic.",
+  "frontend/index.css": "Tailwind CSS configuration with custom CSS variables for light and dark themes using OKLCH color space, defining colors for background, foreground, primary, secondary, destructive, and other UI elements.",
+  "frontend/index.html": "HTML entry point with title 'Skate Weather Glasgow' that loads the React application from main.tsx.",
+  "frontend/src/App.tsx": "Main React component with skatepark background image, graffiti-styled header, weather check button using useWeatherCheck hook, and displays SkatingRecommendation and WeatherDetails components with comprehensive error handling.",
+  "frontend/src/components/SkatingRecommendation.tsx": "React component that displays skating suitability status with color-coded graffiti-styled card (green for good, red for not ideal) showing icon, title, and reason text.",
+  "frontend/src/components/WeatherDetails.tsx": "React component displaying current weather conditions in a 2x2 grid with graffiti-styled cards showing temperature, precipitation, cloud cover, wind speed, and weather description.",
+  "frontend/src/hooks/useActor.ts": "React Query hook that creates and manages the backend actor instance based on Internet Identity authentication state, invalidating dependent queries when actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "React context provider and hook for Internet Identity authentication, managing AuthClient creation, login/logout flow, identity state, and login status with configurable options.",
+  "frontend/src/hooks/useQueries.ts": "Defines useWeatherCheck hook that fetches weather data from backend actor, interprets WMO weather codes, and determines skating suitability based on conditions (excludes icy, rainy, snowy, or stormy weather).",
+  "frontend/src/index.css": "Tailwind CSS configuration with custom graffiti/skatepark theme using concrete/asphalt backgrounds, neon spray-paint colors (electric lime, orange, hot pink), and custom component styles for buttons, cards, and stencil text effects.",
+  "frontend/src/main.tsx": "React application entry point that sets up QueryClient, InternetIdentityProvider, and renders the root App component.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending theme with OKLCH color system, graffiti-style box shadows, Impact font family, and custom animations for accordion, fade-in, and spray effects.",
+  "project_state.json": "Project metadata describing a skating weather app for Moodiesburn, Glasgow with manual check functionality, graffiti aesthetic, and a known issue where weather API integration broke after styling updates."
+}

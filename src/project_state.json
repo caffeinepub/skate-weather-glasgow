@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Skating weather notification app for Moodiesburn, Glasgow, Scotland. Manual check app with button to evaluate current weather conditions for skating suitability. Good skating weather is defined as: not icy, not wet, and no rain.",
+  "architectural_notes": [
+    "Integration with weather API required for Moodiesburn, Glasgow, Scotland location",
+    "Manual check app pattern - user-initiated weather evaluation rather than scheduled notifications",
+    "Skating suitability logic: exclude icy conditions, wet conditions, and rain"
+  ],
+  "known_issues": [
+    "Internet Computer platform does not support scheduled tasks or automatic notifications at specific times",
+    "Weather API integration broken after graffiti styling update - shows loading state but then displays error message"
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-a-button-in-the-frontend-that-triggers-a-weather-check-for-moodiesburn-glasgow-scotland",
+      "title": "Create a button in the frontend that triggers a weather check for Moodiesburn, Glasgow, Scotland",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-current-weather-conditions-including-temperature-precipitation-status-and-general-weather-description",
+      "title": "Display current weather conditions including temperature, precipitation status, and general weather description",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-show-a-clear-skating-suitability-recommendation-with-distinct-visual-indicators-for-good-for-skating-versus-not-ideal-for-skating",
+      "title": "Show a clear skating suitability recommendation with distinct visual indicators for 'Good for skating' versus 'Not ideal for skating'",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-creative-cohesive-visual-theme-with-distinct-style-for-the-skating-weather-app-interface-avoiding-blue-and-purple-color-schemes",
+      "title": "Design a creative, cohesive visual theme with distinct style for the skating weather app interface, avoiding blue and purple color schemes",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-color-scheme-and-visual-styling-to-create-a-graffiti-skatepark-aesthetic-throughout-the-interface",
+      "title": "Update the color scheme and visual styling to create a graffiti/skatepark aesthetic throughout the interface",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-style-the-background-with-a-skatepark-inspired-visual-treatment",
+      "title": "Style the background with a skatepark-inspired visual treatment",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-redesign-button-styling-to-reflect-skatepark-graffiti-aesthetic",
+      "title": "Redesign button styling to reflect skatepark/graffiti aesthetic",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-investigate-and-fix-the-weather-fetching-functionality-that-broke-after-the-graffiti-styling-update-ensuring-the-api-call-to-open-meteo-completes-successfully-without-errors",
+      "title": "Investigate and fix the weather fetching functionality that broke after the graffiti styling update, ensuring the API call to Open-Meteo completes successfully without errors",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-verify-that-error-handling-in-useweathercheck-hook-correctly-catches-and-reports-api-failures-without-silent-failures",
+      "title": "Verify that error handling in useWeatherCheck hook correctly catches and reports API failures without silent failures",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-preserve-all-graffiti-skatepark-aesthetic-styling-while-fixing-the-weather-functionality",
+      "title": "Preserve all graffiti/skatepark aesthetic styling while fixing the weather functionality",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Weather check button that fetches current conditions for Moodiesburn, Glasgow",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Display skating suitability recommendation based on weather (no ice, no wet conditions, no rain)",
+      "reqIds": [
+        "AR-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Show current weather conditions (temperature, precipitation, general conditions)",
+      "reqIds": [
+        "AR-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Integrate a weather API to fetch current weather conditions for Moodiesburn, Glasgow, Scotland (latitude: 55.9333, longitude: -4.0833)",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement skating suitability logic that evaluates weather as good for skating when conditions are not icy, not wet, and not rainy",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Update visual theme to graffiti/skatepark aesthetic with styled backgrounds and buttons",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Skate Weather Glasgow",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
